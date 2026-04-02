@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Diet System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Personalized Diet Recommendation System</h1>
+
+<div class="form-box">
+<h2>User Information</h2>
+
+<form action="/predict" method="POST">
+
+<div class="grid">
+
+<input type="text" name="name" placeholder="Name" value="{{name or ''}}" required>
+
+<input type="number" name="age" placeholder="Age" value="{{age or ''}}" required>
+
+<select name="gender">
+<option {% if gender=='Male' %}selected{% endif %}>Male</option>
+<option {% if gender=='Female' %}selected{% endif %}>Female</option>
+</select>
+
+<input type="number" name="height" placeholder="Height (cm)" value="{{height or ''}}" required>
+
+<input type="number" name="weight" placeholder="Weight (kg)" value="{{weight or ''}}" required>
+
+<select name="food">
+<option value="veg" {% if food=='veg' %}selected{% endif %}>Veg</option>
+<option value="non-veg" {% if food=='non-veg' %}selected{% endif %}>Non-Veg</option>
+<option value="Both" {% if food=='Both' %}selected{% endif %}>Both</option>
+</select>
+
+<select name="goal">
+<option {% if goal=='Weight Gain' %}selected{% endif %}>Weight Gain</option>
+<option {% if goal=='Weight Loss' %}selected{% endif %}>Weight Loss</option>
+<option {% if goal=='Maintain' %}selected{% endif %}>Maintain</option>
+</select>
+
+<select name="country">
+<option {% if country=='India' %}selected{% endif %}>India</option>
+<option {% if country=='USA' %}selected{% endif %}>USA</option>
+<option {% if country=='Russia' %}selected{% endif %}>Russia</option>
+<option {% if country=='Japan' %}selected{% endif %}>Japan</option>
+<option {% if country=='Germany' %}selected{% endif %}>Germany</option>
+<option {% if country=='Iran' %}selected{% endif %}>Iran</option>
+<option {% if country=='Kuwait' %}selected{% endif %}>Kuwait</option>
+<option {% if country=='Korea' %}selected{% endif %}>Korea</option>
+<option {% if country=='Sri Lanka' %}selected{% endif %}>Sri Lanka</option>
+<option {% if country=='Nepal' %}selected{% endif %}>Nepal</option>
+<option {% if country=='UK' %}selected{% endif %}>UK</option>
+</select>
+
+</div>
+
+<button type="submit">Generate Diet Plan</button>
+
+</form>
+</div>
+
+{% if bmi %}
+<div class="result">
+
+<h2>Health Summary</h2>
+<p><b>Name:</b> {{name}}</p>
+<p><b>BMI:</b> {{bmi}}</p>
+<p><b>Category:</b> {{category}}</p>
+<p><b>Daily Calories:</b> {{calories}}</p>
+<p><b>Recommended Goal:</b> {{suggested_goal}}</p>
+
+<h2>📅 Weekly Diet Plan</h2>
+
+<table>
+<tr>
+<th>Day</th>
+<th>Breakfast</th>
+<th>Lunch</th>
+<th>Dinner</th>
+</tr>
+
+{% for day, meals in plan.items() %}
+<tr>
+<td>{{day}}</td>
+<td>{{meals['Breakfast']['name']}} ({{meals['Breakfast']['grams']}}g)</td>
+<td>{{meals['Lunch']['name']}} ({{meals['Lunch']['grams']}}g)</td>
+<td>{{meals['Dinner']['name']}} ({{meals['Dinner']['grams']}}g)</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+{% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
